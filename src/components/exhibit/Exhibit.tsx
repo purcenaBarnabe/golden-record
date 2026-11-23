@@ -13,6 +13,8 @@ import { useI18n } from '../../lib/i18n'
 import { LanguagePicker } from './LanguagePicker'
 import { WelcomeCelebration } from './WelcomeCelebration'
 
+const SHOW_WELCOME_CELEBRATION = false
+
 export function Exhibit() {
   const { t } = useI18n()
   const { theme, toggleTheme } = useGalleryTheme()
@@ -62,7 +64,7 @@ export function Exhibit() {
       </main>
       <ExhibitPanels />
       <MusicExperience />
-      <WelcomeCelebration viewerReady={viewerReady} />
+      {SHOW_WELCOME_CELEBRATION && <WelcomeCelebration viewerReady={viewerReady} />}
     </div>
   )
 }
