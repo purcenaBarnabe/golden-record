@@ -3,7 +3,14 @@ import sharp from 'sharp'
 
 // A static card is readable by link unfurlers without running the 3D exhibit.
 // Use the bundled NASA/JPL-Caltech reference photograph; keep its credit on the card.
-const photograph = (await fs.readFile('public/assets/cover-original.jpg')).toString('base64')
+// The photo renders inside a 630px square, so downscale it from the 2389px
+// original: otherwise the PNG grows past the size link unfurlers will fetch.
+const photograph = (
+  await sharp('public/assets/cover-original.jpg')
+    .resize(630, 630, { fit: 'cover' })
+    .jpeg({ quality: 90, mozjpeg: true })
+    .toBuffer()
+).toString('base64')
 const card = `<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
   <defs>
     <linearGradient id="fade">
@@ -29,7 +36,12 @@ const card = `<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" 
   </g>
   <text x="64" y="577" font-family="sans-serif" fill="#88858b" font-size="13">Reference photography: NASA/JPL-Caltech</text>
 </svg>`
-await sharp(Buffer.from(card)).png({ compressionLevel: 9 }).toFile('public/social-preview.png')
+// Palette quantization keeps the card small without visible loss on the
+// brushed-metal texture, and removes the alpha channel crawlers cannot use.
+await sharp(Buffer.from(card))
+  .flatten({ background: '#0b090f' })
+  .png({ compressionLevel: 9, palette: true, colours: 256 })
+  .toFile('public/social-preview.png')
 const favicon = await fs.readFile('public/favicon.svg')
 await sharp(favicon).resize(48, 48).png().toFile('public/favicon-48.png')
 await sharp(favicon)

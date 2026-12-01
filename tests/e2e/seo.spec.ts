@@ -70,8 +70,11 @@ test.describe('crawler and link preview support', () => {
     const card = await request.get(new URL(PREVIEW_IMAGE).pathname)
     expect(card.ok()).toBe(true)
     expect(card.headers()['content-type']).toContain('image/png')
-    const metadata = pngSize(await card.body())
+    const body = await card.body()
+    const metadata = pngSize(body)
     expect(metadata).toMatchObject({ width: 1200, height: 630 })
+    // Link unfurlers skip previews near or above one megabyte, so keep it light.
+    expect(body.length).toBeLessThan(300 * 1024)
     for (const [rel, size] of [
       ['icon', 48],
       ['apple-touch-icon', 180],
