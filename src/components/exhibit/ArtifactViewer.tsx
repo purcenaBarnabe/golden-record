@@ -1,5 +1,7 @@
 import { Component, useCallback, useEffect, useState, type ErrorInfo, type ReactNode } from 'react'
+import { ArrowUpRight } from 'lucide-react'
 import { useExhibitStore } from '../../stores/use-exhibit-store'
+import { NASA_OVERVIEW } from '../../lib/inscriptions'
 import { ViewerControls } from './ViewerControls'
 import { finishSceneObservation, reportFailure, trackInteraction } from '../../lib/observability'
 import { useI18n } from '../../lib/i18n'
@@ -106,6 +108,16 @@ export function ArtifactViewer({ ready, onReady }: { ready: boolean; onReady: ()
               <span>{t.exhibit.listen}</span>
             </button>
           )}
+        </p>
+        <p className="gallery-credit">
+          <a href="https://purcena.com" target="_blank" rel="noreferrer">
+            {t.exhibit.credit}
+            <img src="/purcena-icon.png" alt="" width={18} height={18} />
+          </a>
+          <a href={NASA_OVERVIEW} target="_blank" rel="noopener noreferrer" hrefLang="en">
+            {t.about.overview}
+            <ArrowUpRight size={12} aria-hidden="true" />
+          </a>
         </p>
       </div>
     </div>

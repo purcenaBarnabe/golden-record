@@ -42,6 +42,7 @@ export const en = {
     showRecord: 'Show record',
     coverSwitch: 'Cover',
     recordSwitch: 'Record',
+    credit: 'Made by Purcena',
   },
   controls: {
     label: 'Inspection controls',

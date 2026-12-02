@@ -37,6 +37,7 @@ export const ptBR: Messages = {
     showRecord: 'Mostrar disco',
     coverSwitch: 'Capa',
     recordSwitch: 'Disco',
+    credit: 'Feito por Purcena',
   },
   controls: {
     label: 'Controles de inspeção',
